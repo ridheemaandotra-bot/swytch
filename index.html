@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swytch — Design for E-Commerce</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── DESIGN SYSTEM ── */
+    :root {
+      --green-100: #708D81;
+      --green-200: #4F6F63;
+      --green-300: #2E4F45;
+      --green-400: #1D3B32;
+      --green-500: #0C2821;
+      --white-50:  #FAF7F2;
+      --grey-100:  #D9D9D9;
+      --grey-200:  #BEBEBE;
+      --grey-300:  #A3A3A3;
+      --grey-400:  #7A7A7A;
+      --grey-500:  #4F4F4F;
+      --grey-600:  #2B2B2B;
+
+      --font-display: 'Playfair Display', serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --space-4:  4px;
+      --space-8:  8px;
+      --space-12: 12px;
+      --space-16: 16px;
+      --space-20: 20px;
+      --space-24: 24px;
+      --space-32: 32px;
+      --space-40: 40px;
+      --space-64: 64px;
+      --space-96: 96px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white-50);
+      color: var(--grey-600);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: var(--space-20) var(--space-40);
+      background: rgba(250,247,242,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--grey-100);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--green-400);
+      letter-spacing: -1px;
+    }
+    .nav-links { display: flex; gap: var(--space-32); list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--grey-500);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green-300); }
+
+    /* ── SECTIONS ── */
+    section { padding: var(--space-96) var(--space-40); }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      background: var(--green-500);
+      padding: 0 var(--space-40);
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 40%, rgba(112,141,129,0.25) 0%, transparent 65%);
+    }
+    #hero::after {
+      content: 'swytch';
+      position: absolute;
+      right: -60px; top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-display);
+      font-size: clamp(180px, 22vw, 320px);
+      font-weight: 900;
+      color: rgba(255,255,255,0.04);
+      letter-spacing: -10px;
+      pointer-events: none;
+      user-select: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 680px; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green-100);
+      border: 1px solid rgba(112,141,129,0.4);
+      padding: var(--space-8) var(--space-16);
+      border-radius: 100px;
+      margin-bottom: var(--space-24);
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 900;
+      line-height: 1.02;
+      color: var(--white-50);
+      letter-spacing: -2px;
+      margin-bottom: var(--space-24);
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+    .hero-title em { color: var(--green-100); font-style: italic; }
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: rgba(250,247,242,0.65);
+      max-width: 520px;
+      margin-bottom: var(--space-40);
+      line-height: 1.7;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .hero-cta {
+      display: flex; gap: var(--space-16); flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: var(--space-16) var(--space-32);
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+    .btn-primary { background: var(--green-100); color: var(--green-500); }
+    .btn-outline { background: transparent; color: var(--white-50); border: 1px solid rgba(255,255,255,0.3); }
+    .hero-credits {
+      margin-top: var(--space-64);
+      font-size: 0.8rem;
+      color: rgba(250,247,242,0.4);
+      letter-spacing: 0.05em;
+      animation: fadeUp 0.8s 0.6s ease both;
+    }
+
+    /* ── SECTION HEADERS ── */
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green-200);
+      margin-bottom: var(--space-12);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      color: var(--green-500);
+      line-height: 1.15;
+      margin-bottom: var(--space-20);
+    }
+    .section-body {
+      font-size: 1rem;
+      color: var(--grey-500);
+      line-height: 1.75;
+      max-width: 620px;
+    }
+
+    /* ── ABOUT / BRIEF ── */
+    #brief { background: var(--white-50); }
+    .brief-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-64);
+      align-items: start;
+    }
+    .brief-left .section-body { max-width: 100%; }
+    .brief-right { }
+    .feature-list { list-style: none; margin-top: var(--space-32); }
+    .feature-list li {
+      display: flex; align-items: flex-start; gap: var(--space-16);
+      padding: var(--space-16) 0;
+      border-bottom: 1px solid var(--grey-100);
+    }
+    .feature-list li:last-child { border-bottom: none; }
+    .feature-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--green-500);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+    .feature-text strong { display: block; font-weight: 600; color: var(--green-400); margin-bottom: 2px; }
+    .feature-text span { font-size: 0.9rem; color: var(--grey-400); }
+
+    /* ── NICHE ── */
+    #niche { background: var(--green-500); }
+    #niche .section-label { color: var(--green-100); }
+    #niche .section-title { color: var(--white-50); }
+    #niche .section-body { color: rgba(250,247,242,0.65); max-width: 100%; }
+    .niche-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-24);
+      margin-top: var(--space-48);
+    }
+    .niche-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: var(--space-32);
+      transition: background 0.3s;
+    }
+    .niche-card:hover { background: rgba(255,255,255,0.09); }
+    .niche-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--green-100);
+      margin-bottom: var(--space-12);
+    }
+    .niche-card p { font-size: 0.92rem; color: rgba(250,247,242,0.6); line-height: 1.7; }
+    .aesthetics-tags {
+      display: flex; flex-wrap: wrap; gap: var(--space-8);
+      margin-top: var(--space-16);
+    }
+    .tag {
+      padding: 4px 14px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      background: rgba(112,141,129,0.2);
+      color: var(--green-100);
+      border: 1px solid rgba(112,141,129,0.3);
+    }
+
+    /* ── PERSONAS ── */
+    #personas { background: var(--white-50); }
+    .personas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-32);
+      margin-top: var(--space-48);
+    }
+    .persona-card {
+      background: var(--green-500);
+      border-radius: 24px;
+      padding: var(--space-40);
+      color: var(--white-50);
+      position: relative;
+      overflow: hidden;
+    }
+    .persona-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .persona-avatar {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--green-100);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: var(--space-20);
+    }
+    .persona-name {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: var(--space-8);
+    }
+    .persona-meta { font-size: 0.82rem; color: var(--green-100); margin-bottom: var(--space-20); }
+    .persona-section-title {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--green-100);
+      margin: var(--space-20) 0 var(--space-8);
+    }
+    .persona-card ul { list-style: none; }
+    .persona-card li {
+      font-size: 0.88rem;
+      color: rgba(250,247,242,0.75);
+      padding: 4px 0;
+      padding-left: 16px;
+      position: relative;
+    }
+    .persona-card li::before {
+      content: '→';
+      position: absolute; left: 0;
+      color: var(--green-100);
+    }
+    .persona-budget {
+      display: inline-block;
+      margin-top: var(--space-20);
+      font-size: 0.8rem;
+      background: rgba(112,141,129,0.2);
+      border: 1px solid rgba(112,141,129,0.3);
+      color: var(--green-100);
+      padding: 6px 14px;
+      border-radius: 100px;
+    }
+
+    /* ── COMPETITIVE ── */
+    #competitive { background: var(--green-400); }
+    #competitive .section-label { color: var(--green-100); }
+    #competitive .section-title { color: var(--white-50); }
+    .comp-table-wrap { overflow-x: auto; margin-top: var(--space-48); border-radius: 16px; }
+    table {
+      width: 100%; border-collapse: collapse;
+      font-size: 0.88rem;
+      background: rgba(255,255,255,0.06);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    thead { background: var(--green-500); }
+    th {
+      padding: var(--space-16) var(--space-20);
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green-100);
+    }
+    td {
+      padding: var(--space-16) var(--space-20);
+      color: rgba(250,247,242,0.75);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.04); }
+    .check { color: #70bf94; font-weight: 700; }
+    .cross { color: #bf7070; }
+    .swytch-row td { color: var(--white-50); font-weight: 500; }
+    .swytch-row td:first-child {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-style: italic;
+      color: var(--green-100);
+    }
+
+    /* ── DESIGN SYSTEM ── */
+    #design { background: var(--white-50); }
+    .ds-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-40);
+      margin-top: var(--space-48);
+    }
+    .ds-block h3 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--green-300);
+      margin-bottom: var(--space-20);
+    }
+    .palette-row { display: flex; gap: var(--space-8); flex-wrap: wrap; margin-bottom: var(--space-12); }
+    .swatch {
+      width: 48px; height: 48px; border-radius: 12px;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .swatch-label {
+      font-size: 0.7rem; color: var(--grey-400);
+      margin-top: 4px; text-align: center;
+    }
+    .swatch-wrap { text-align: center; }
+    .type-sample {
+      padding: var(--space-16) 0;
+      border-bottom: 1px solid var(--grey-100);
+    }
+    .type-sample:last-child { border-bottom: none; }
+    .type-sample .label { font-size: 0.72rem; color: var(--grey-300); margin-bottom: 4px; }
+    .t-main   { font-family: var(--font-display); font-size: 2.2rem; font-weight: 900; color: var(--green-500); }
+    .t-h1     { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--green-400); }
+    .t-h2     { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--green-400); }
+    .t-h3     { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--green-300); }
+    .t-title  { font-size: 1rem; font-weight: 600; color: var(--grey-600); }
+    .t-body   { font-size: 0.95rem; color: var(--grey-500); }
+    .t-small  { font-size: 0.82rem; color: var(--grey-400); }
+    .spacing-demo { display: flex; align-items: flex-end; gap: var(--space-12); margin-top: var(--space-16); }
+    .sp-block { background: var(--green-200); border-radius: 4px; flex-shrink: 0; }
+    .sp-label { font-size: 0.65rem; color: var(--grey-400); margin-top: 4px; text-align: center; }
+
+    /* ── USER FLOW ── */
+    #flow { background: var(--green-500); }
+    #flow .section-label { color: var(--green-100); }
+    #flow .section-title { color: var(--white-50); }
+    .flow-steps {
+      display: flex;
+      gap: 0;
+      margin-top: var(--space-48);
+      flex-wrap: wrap;
+    }
+    .flow-step {
+      flex: 1;
+      min-width: 130px;
+      position: relative;
+      padding: var(--space-32) var(--space-24);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      transition: background 0.3s;
+    }
+    .flow-step:hover { background: rgba(255,255,255,0.1); }
+    .flow-step:not(:last-child)::after {
+      content: '→';
+      position: absolute; right: -14px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--green-100);
+      font-size: 1.2rem;
+      z-index: 1;
+    }
+    .flow-num {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--green-300);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 700; color: var(--white-50);
+      margin: 0 auto var(--space-12);
+    }
+    .flow-step h4 { font-size: 0.9rem; font-weight: 600; color: var(--white-50); margin-bottom: 6px; }
+    .flow-step p  { font-size: 0.78rem; color: rgba(250,247,242,0.5); }
+
+    /* ── LEARNINGS ── */
+    #learnings { background: var(--white-50); }
+    .learnings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-24);
+      margin-top: var(--space-48);
+    }
+    .learning-card {
+      background: var(--white-50);
+      border: 1px solid var(--grey-100);
+      border-radius: 20px;
+      padding: var(--space-32);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .learning-card:hover { border-color: var(--green-200); transform: translateY(-4px); }
+    .learning-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--green-100);
+      line-height: 1;
+      margin-bottom: var(--space-12);
+    }
+    .learning-card h4 { font-weight: 600; color: var(--green-400); margin-bottom: var(--space-8); }
+    .learning-card p  { font-size: 0.88rem; color: var(--grey-400); line-height: 1.65; }
+
+    /* ── REFLECTION ── */
+    #reflection {
+      background: var(--green-300);
+      text-align: center;
+      padding: var(--space-96) var(--space-40);
+    }
+    #reflection .section-label { color: var(--green-100); text-align: center; }
+    #reflection .section-title { color: var(--white-50); max-width: 700px; margin: 0 auto var(--space-24); }
+    #reflection .section-body  { color: rgba(250,247,242,0.72); max-width: 700px; margin: 0 auto; text-align: center; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--green-500);
+      padding: var(--space-40);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-16);
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem; font-weight: 900;
+      color: var(--green-100);
+      letter-spacing: -0.5px;
+    }
+    .footer-text { font-size: 0.8rem; color: rgba(250,247,242,0.45); }
+    .figma-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 20px;
+      border-radius: 100px;
+      background: rgba(112,141,129,0.15);
+      border: 1px solid rgba(112,141,129,0.35);
+      color: var(--green-100);
+      text-decoration: none;
+      font-size: 0.82rem; font-weight: 600;
+      transition: background 0.2s;
+    }
+    .figma-btn:hover { background: rgba(112,141,129,0.3); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: var(--space-16) var(--space-20); }
+      .nav-links { display: none; }
+      section { padding: var(--space-64) var(--space-20); }
+      #hero { padding: 0 var(--space-20); }
+      .brief-grid,
+      .niche-grid,
+      .personas-grid,
+      .ds-grid { grid-template-columns: 1fr; }
+      .flow-steps { flex-direction: column; }
+      .flow-step:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -14px; transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">swytch</div>
+  <ul class="nav-links">
+    <li><a href="#brief">Brief</a></li>
+    <li><a href="#niche">Niche</a></li>
+    <li><a href="#personas">Personas</a></li>
+    <li><a href="#competitive">Analysis</a></li>
+    <li><a href="#design">Design System</a></li>
+    <li><a href="#flow">User Flow</a></li>
+    <li><a href="#learnings">Learnings</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-content">
+    <span class="hero-eyebrow">E-Commerce App Design · UX + UI</span>
+    <h1 class="hero-title">Fashion that<br /><em>matches your vibe.</em></h1>
+    <p class="hero-subtitle">
+      swytch is a personalized, style-based shopping experience built for Gen-Z and young adults in India —
+      discover clothes through aesthetic identities, not endless product lists.
+    </p>
+    <div class="hero-cta">
+      <a href="#brief" class="btn btn-primary">Explore the Project ↓</a>
+      <a href="https://www.figma.com/proto/UiNz9JoWND2DQgrwC8PXnP/Swytch?page-id=0%3A1&node-id=35-67&viewport=-1645%2C-1158%2C0.17&t=3A4dqxJPvrhIpkXt-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=2648%3A1473&show-proto-sidebar=1" target="_blank" class="btn btn-outline">View Figma Prototype ↗</a>
+    </div>
+    <p class="hero-credits">By Ridheema Andotra &amp; Adith Ragesh · Design for E-Commerce · Faculty: Vatsala Sutar</p>
+  </div>
+</section>
+
+<!-- ── PROJECT BRIEF ── -->
+<section id="brief">
+  <div class="container">
+    <div class="brief-grid reveal">
+      <div class="brief-left">
+        <p class="section-label">Project Brief</p>
+        <h2 class="section-title">A smarter way to shop for your aesthetic.</h2>
+        <p class="section-body">
+          swytch organizes fashion around style aesthetics instead of brands or categories.
+          The app allows users to explore curated looks like Tech Wear, Cottagecore, Business Chic,
+          and Indian Fusion — then shop them directly. It's designed for users who draw inspiration
+          from Pinterest and Reels and want a seamless path from discovery to purchase.
+        </p>
+        <p class="section-body" style="margin-top: 16px;">
+          <strong style="color: var(--green-400);">Project Type:</strong> Mobile App · End-to-End UX + UI Design<br />
+          <strong style="color: var(--green-400);">Target:</strong> Gen-Z (16–25) &amp; Young Adults (25–35) in India
+        </p>
+      </div>
+      <div class="brief-right">
+        <ul class="feature-list">
+          <li>
+            <div class="feature-icon">🎨</div>
+            <div class="feature-text">
+              <strong>Aesthetic-Based Style Menu</strong>
+              <span>Browse Streetwear, Minimalist, Boho, Athleisure, Gothic, Y2K, and more.</span>
+            </div>
+          </li>
+          <li>
+            <div class="feature-icon">✨</div>
+            <div class="feature-text">
+              <strong>Personalized Recommendations</strong>
+              <span>History-based suggestions that learn your vibe over time.</span>
+            </div>
+          </li>
+          <li>
+            <div class="feature-icon">🔔</div>
+            <div class="feature-text">
+              <strong>Back-in-Stock Alerts</strong>
+              <span>Save favorites and get notified when items return.</span>
+            </div>
+          </li>
+          <li>
+            <div class="feature-icon">🛒</div>
+            <div class="feature-text">
+              <strong>Smooth Checkout &amp; Order Tracking</strong>
+              <span>Minimal steps, maximum clarity. Know where your order is at all times.</span>
+            </div>
+          </li>
+          <li>
+            <div class="feature-icon">👤</div>
+            <div class="feature-text">
+              <strong>Editable Profile</strong>
+              <span>Update style preferences, addresses, and personal details effortlessly.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NICHE ── -->
+<section id="niche">
+  <div class="container reveal">
+    <p class="section-label">Niche Overview</p>
+    <h2 class="section-title">Why swytch fills a real gap.</h2>
+    <div class="niche-grid">
+      <div class="niche-card">
+        <h3>Aesthetic-Driven Shopping</h3>
+        <p>Instead of browsing by brand or category, swytch focuses on curated aesthetics that match users' visual identity — a niche currently underserved by major Indian apps.</p>
+        <div class="aesthetics-tags">
+          <span class="tag">Streetwear</span><span class="tag">Minimalist</span>
+          <span class="tag">Boho</span><span class="tag">Athleisure</span>
+          <span class="tag">Gothic</span><span class="tag">Y2K</span>
+          <span class="tag">Cottagecore</span><span class="tag">Techwear</span>
+        </div>
+      </div>
+      <div class="niche-card">
+        <h3>Built for Indian Gen-Z</h3>
+        <p>Indian Gen-Z heavily follows Pinterest moodboards, TikTok/Reels aesthetics, and celebrity Instagram looks. swytch connects inspiration → purchase in one seamless flow.</p>
+      </div>
+      <div class="niche-card">
+        <h3>Fills the Competitor Gap</h3>
+        <p>Myntra, Ajio, and Nykaa Fashion focus on brands, discounts, and catalog browsing — but lack aesthetic-based navigation, youth-centric curation, and trend-driven identity discovery.</p>
+      </div>
+      <div class="niche-card">
+        <h3>India's Rising Style Subcultures</h3>
+        <p>India is seeing rapid growth in streetwear brands, indie designers, fusion fashion, and retro Y2K comebacks. swytch becomes the go-to niche app supporting these subculture styles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PERSONAS ── -->
+<section id="personas">
+  <div class="container reveal">
+    <p class="section-label">User Personas</p>
+    <h2 class="section-title">Designed for real people.</h2>
+    <div class="personas-grid">
+      <div class="persona-card">
+        <div class="persona-avatar">👩🏻</div>
+        <div class="persona-name">Aditi Sharma</div>
+        <div class="persona-meta">Age 20 · Pune · College Student (Mass Communication)</div>
+        <div class="persona-section-title">Style Preferences</div>
+        <p style="font-size:0.85rem; color:rgba(250,247,242,0.7);">Streetwear · Minimalist · Y2K</p>
+        <div class="persona-section-title">Goals</div>
+        <ul>
+          <li>Trendy aesthetic outfits she sees on Pinterest</li>
+          <li>Affordable pieces matching her style identity</li>
+          <li>Build a cohesive wardrobe without guesswork</li>
+          <li>Quick checkout &amp; fast delivery</li>
+        </ul>
+        <div class="persona-section-title">Frustrations</div>
+        <ul>
+          <li>Overwhelmed by huge catalogs on Myntra &amp; Ajio</li>
+          <li>Hard to find clothes by aesthetic (goth, preppy, etc.)</li>
+          <li>Saved items go out of stock with no alerts</li>
+          <li>Recommendations feel generic &amp; impersonal</li>
+        </ul>
+        <span class="persona-budget">Budget: ₹500–₹2,000 / item</span>
+      </div>
+      <div class="persona-card">
+        <div class="persona-avatar">👨🏻</div>
+        <div class="persona-name">Rohan Mehta</div>
+        <div class="persona-meta">Age 28 · Bangalore · UI Designer (Working Professional)</div>
+        <div class="persona-section-title">Style Preferences</div>
+        <p style="font-size:0.85rem; color:rgba(250,247,242,0.7);">Athleisure · Techwear · Casual Everyday · Minimalist</p>
+        <div class="persona-section-title">Goals</div>
+        <ul>
+          <li>Stylish, comfortable clothes for work and gym</li>
+          <li>Minimalist pieces he can mix &amp; match</li>
+          <li>Reliable product quality &amp; fast purchase</li>
+          <li>Simple, clean navigation</li>
+        </ul>
+        <div class="persona-section-title">Frustrations</div>
+        <ul>
+          <li>Current apps feel cluttered and ad-heavy</li>
+          <li>Too many irrelevant product suggestions</li>
+          <li>Difficulty finding clean, techwear-inspired looks</li>
+          <li>Time-consuming checkout flows</li>
+        </ul>
+        <span class="persona-budget">Budget: ₹1,500–₹5,000 / item</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPETITIVE ANALYSIS ── -->
+<section id="competitive">
+  <div class="container reveal">
+    <p class="section-label">Competitive Analysis</p>
+    <h2 class="section-title" style="color: var(--white-50);">Where swytch stands out.</h2>
+    <div class="comp-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>App</th>
+            <th>Aesthetic Nav</th>
+            <th>Gen-Z Curation</th>
+            <th>Back-in-Stock Alerts</th>
+            <th>Personalized Recs</th>
+            <th>Minimal UI</th>
+            <th>Style Identity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="swytch-row">
+            <td>swytch</td>
+            <td class="check">✔</td>
+            <td class="check">✔</td>
+            <td class="check">✔</td>
+            <td class="check">✔</td>
+            <td class="check">✔</td>
+            <td class="check">✔</td>
+          </tr>
+          <tr>
+            <td>Myntra</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+            <td class="check">✔</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+          </tr>
+          <tr>
+            <td>Ajio</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+          </tr>
+          <tr>
+            <td>Nykaa Fashion</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+            <td class="check">✔</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+          </tr>
+          <tr>
+            <td>Amazon Fashion</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+            <td class="check">✔</td>
+            <td class="check">✔</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── USER FLOW ── -->
+<section id="flow">
+  <div class="container reveal">
+    <p class="section-label">User Flow</p>
+    <h2 class="section-title" style="color: var(--white-50);">From inspiration to checkout.</h2>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <h4>Onboarding</h4>
+        <p>Style quiz &amp; preferences setup</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <h4>Home / Discover</h4>
+        <p>Aesthetic feed &amp; curated drops</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <h4>Search &amp; Filter</h4>
+        <p>Browse by style, size, price</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <h4>Product Detail</h4>
+        <p>Images, sizing, reviews</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">5</div>
+        <h4>Cart</h4>
+        <p>Review &amp; apply offers</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">6</div>
+        <h4>Checkout</h4>
+        <p>Address → Payment → Confirm</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">7</div>
+        <h4>Order Tracking</h4>
+        <p>Real-time updates &amp; delivery</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DESIGN SYSTEM ── -->
+<section id="design">
+  <div class="container reveal">
+    <p class="section-label">Design System</p>
+    <h2 class="section-title">Colors, type &amp; space — every pixel intentional.</h2>
+    <div class="ds-grid">
+      <!-- Colors -->
+      <div class="ds-block">
+        <h3>Primary — Green Shades</h3>
+        <div class="palette-row">
+          <div class="swatch-wrap"><div class="swatch" style="background:#708D81;"></div><div class="swatch-label">100</div></div>
+          <div class="swatch-wrap"><div class="swatch" style="background:#4F6F63;"></div><div class="swatch-label">200</div></div>
+          <div class="swatch-wrap"><div class="swatch" style="background:#2E4F45;"></div><div class="swatch-label">300</div></div>
+          <div class="swatch-wrap"><div class="swatch" style="background:#1D3B32;"></div><div class="swatch-label">400</div></div>
+          <div class="swatch-wrap"><div class="swatch" style="background:#0C2821;"></div><div class="swatch-label">500</div></div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--grey-400); margin-bottom: 24px;">Used for CTAs, highlights, icons, success &amp; selection states.</p>
+        <h3>Neutrals</h3>
+        <div class="palette-row">
+          <div class="swatch-wrap"><div class="swatch" style="background:#FAF7F2; border:1px solid #e0ddd8;"></div><div class="swatch-label">BG</div></div>
+          <div class="swatch-wrap"><div class="swatch" style="background:#D9D9D9;"></div><div class="swatch-label">100</div></div>
+          <div class="swatch-wrap"><div class="swatch" style="background:#BEBEBE;"></div><div class="swatch-label">200</div></div>
+          <div class="swatch-wrap"><div class="swatch" style="background:#A3A3A3;"></div><div class="swatch-label">300</div></div>
+          <div class="swatch-wrap"><div class="swatch" style="background:#7A7A7A;"></div><div class="swatch-label">400</div></div>
+          <div class="swatch-wrap"><div class="swatch" style="background:#4F4F4F;"></div><div class="swatch-label">500</div></div>
+          <div class="swatch-wrap"><div class="swatch" style="background:#2B2B2B;"></div><div class="swatch-label">600</div></div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--grey-400);">Used for text, borders, dividers, secondary buttons, disabled states.</p>
+      </div>
+
+      <!-- Typography -->
+      <div class="ds-block">
+        <h3>Typography Scale</h3>
+        <div class="type-sample"><div class="label">Main Title · 40px</div><div class="t-main">swytch</div></div>
+        <div class="type-sample"><div class="label">Heading · 45px</div><div class="t-h1">Discover Your Aesthetic</div></div>
+        <div class="type-sample"><div class="label">Heading · 36px</div><div class="t-h2">Style Collections</div></div>
+        <div class="type-sample"><div class="label">Heading · 28px</div><div class="t-h3">Streetwear Picks</div></div>
+        <div class="type-sample"><div class="label">Title · 22px</div><div class="t-title">Cargo Pants — ₹1,499</div></div>
+        <div class="type-sample"><div class="label">Body · 18px</div><div class="t-body">Curated looks that match your vibe.</div></div>
+        <div class="type-sample"><div class="label">Small · 16px</div><div class="t-small">Free delivery on orders above ₹599</div></div>
+      </div>
+
+      <!-- Spacing -->
+      <div class="ds-block" style="grid-column: 1 / -1;">
+        <h3>Spacing System — 4pt Grid</h3>
+        <div class="spacing-demo">
+          <div><div class="sp-block" style="width:8px; height:8px;"></div><div class="sp-label">8</div></div>
+          <div><div class="sp-block" style="width:12px; height:12px;"></div><div class="sp-label">12</div></div>
+          <div><div class="sp-block" style="width:16px; height:16px;"></div><div class="sp-label">16</div></div>
+          <div><div class="sp-block" style="width:20px; height:20px;"></div><div class="sp-label">20</div></div>
+          <div><div class="sp-block" style="width:24px; height:24px;"></div><div class="sp-label">24</div></div>
+          <div><div class="sp-block" style="width:32px; height:32px;"></div><div class="sp-label">32</div></div>
+          <div><div class="sp-block" style="width:40px; height:40px;"></div><div class="sp-label">40</div></div>
+          <div><div class="sp-block" style="width:64px; height:64px;"></div><div class="sp-label">64</div></div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--grey-400); margin-top: 16px;">Large components follow 40+ increments. 8, 12, 16, 20, 24, 32 for micro-spacing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── KEY LEARNINGS ── -->
+<section id="learnings">
+  <div class="container reveal">
+    <p class="section-label">Key Learnings</p>
+    <h2 class="section-title">What designing swytch taught us.</h2>
+    <div class="learnings-grid">
+      <div class="learning-card">
+        <div class="learning-num">01</div>
+        <h4>Understand the Real Problem First</h4>
+        <p>Identifying user pain points early prevents unnecessary features. Good design starts with clarity of struggle, not assumptions.</p>
+      </div>
+      <div class="learning-card">
+        <div class="learning-num">02</div>
+        <h4>Research Shapes Better Solutions</h4>
+        <p>Competitor analysis and personas revealed gaps in existing apps and helped define a clearer niche for swytch. Research is the foundation.</p>
+      </div>
+      <div class="learning-card">
+        <div class="learning-num">03</div>
+        <h4>Personalization Drives Engagement</h4>
+        <p>Users love curated recommendations. Aesthetic-based navigation makes discovery easier, more enjoyable, and more personal.</p>
+      </div>
+      <div class="learning-card">
+        <div class="learning-num">04</div>
+        <h4>Information Architecture Matters</h4>
+        <p>Structured IA prevents confusion and ensures smooth user flow. Good IA = fewer taps + higher satisfaction.</p>
+      </div>
+      <div class="learning-card">
+        <div class="learning-num">05</div>
+        <h4>Simplicity is Powerful</h4>
+        <p>Users prefer clean, minimal interfaces. Reduce clutter, organize actions, and simplify visuals at every step.</p>
+      </div>
+      <div class="learning-card">
+        <div class="learning-num">06</div>
+        <h4>Design for Emotions</h4>
+        <p>Fashion is emotional. Understanding moodboards, styles, and identity helps create a more meaningful, resonant experience.</p>
+      </div>
+      <div class="learning-card">
+        <div class="learning-num">07</div>
+        <h4>Testing Improves Design</h4>
+        <p>User feedback refines layouts, flows, and clarity. Testing uncovers hidden usability issues before they reach users.</p>
+      </div>
+      <div class="learning-card">
+        <div class="learning-num">08</div>
+        <h4>Visual Consistency Builds Trust</h4>
+        <p>Typography, colors, spacing, and hierarchy must stay consistent. Familiarity reduces cognitive effort and builds confidence.</p>
+      </div>
+      <div class="learning-card">
+        <div class="learning-num">09</div>
+        <h4>Accessibility Can't Be Ignored</h4>
+        <p>Font readability, contrast ratios, safe touch areas, and inclusive design must be considered from day one.</p>
+      </div>
+      <div class="learning-card">
+        <div class="learning-num">10</div>
+        <h4>UX Is Not Just UI</h4>
+        <p>UX = solving a problem. UI = presenting the solution beautifully. Both must work together for a successful product.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REFLECTION ── -->
+<section id="reflection">
+  <div class="container reveal">
+    <p class="section-label">Reflection</p>
+    <h2 class="section-title">Thinking not as designers — but as users.</h2>
+    <p class="section-body">
+      Working on swytch allowed us to deeply understand how design decisions directly impact user satisfaction,
+      shopping efficiency, and confidence during online purchasing. Through competitor analysis, personas, user flows,
+      and UI exploration, we discovered that users today don't just want products — they want curated experiences
+      that reflect their identity.
+    </p>
+    <p class="section-body" style="margin-top: 20px;">
+      This project highlighted the importance of balancing aesthetic appeal with functional clarity. While fashion apps
+      must be visually engaging, they must also minimize cognitive load, reduce friction, and guide users intuitively.
+      swytch helped us build empathy, improve insights, and create a smoother, personalized shopping journey.
+    </p>
+    <div style="margin-top: 48px;">
+      <a href="https://www.figma.com/proto/UiNz9JoWND2DQgrwC8PXnP/Swytch?page-id=0%3A1&node-id=35-67&viewport=-1645%2C-1158%2C0.17&t=3A4dqxJPvrhIpkXt-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=2648%3A1473&show-proto-sidebar=1" target="_blank" class="btn btn-primary" style="background: var(--green-100); color: var(--green-500);">
+        View Full Figma Prototype ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">swytch</div>
+  <div class="footer-text">
+    By Ridheema Andotra &amp; Adith Ragesh · Design for E-Commerce · Faculty: Vatsala Sutar
+  </div>
+  <a href="https://www.figma.com/proto/UiNz9JoWND2DQgrwC8PXnP/Swytch?page-id=0%3A1&node-id=35-67" target="_blank" class="figma-btn">
+    🎨 Figma Prototype ↗
+  </a>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
